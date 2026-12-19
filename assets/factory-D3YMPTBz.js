@@ -1,5 +1,5 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./diagram-DzmVR2Zi.js","./diagram-BG1Y-lJ4.css"])))=>i.map(i=>d[i]);
-import{_ as Z}from"./index-CtCngjqt.js";import{m as L}from"./models-Bw3qlOEU.js";import{p as C}from"./chertezh-z2zPY3NX.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./search-L63DilNZ.js";import"./index-DdiYEUla.js";import"./index-BmzcEUQb.js";import"./sheet-BITWPPC2.js";const z=L.map(t=>t.power);function K({t,icon:o},e){const n=e?"ceh-sinie":"ceh-krasnye",a=e?t("Тракторы DF904E","DF904E тракторлары"):t("Конвейерная линия","Конвейер желісі"),l=e?2:3;return`
+import{_ as Z}from"./index-DquszPCt.js";import{m as L}from"./models-Bw3qlOEU.js";import{p as C}from"./chertezh-mXHbg8DP.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./search-Co_T2izX.js";import"./index-DdiYEUla.js";import"./index-BmzcEUQb.js";import"./sheet-BITWPPC2.js";const z=L.map(t=>t.power);function K({t,icon:o},e){const n=e?"ceh-sinie":"ceh-krasnye",a=e?t("Тракторы DF904E","DF904E тракторлары"):t("Конвейерная линия","Конвейер желісі"),l=e?2:3;return`
     <figure class="workshop">
       <img src="./factory/${n}-1200.webp" loading="lazy" width="1108" height="1732"
            srcset="./factory/${n}-640.webp 640w, ./factory/${n}-1200.webp 1108w"

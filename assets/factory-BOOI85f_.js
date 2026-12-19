@@ -1,4 +1,4 @@
-import{l as U,i as K,r as _}from"./rentgen-BcdcChxj.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./index-CtCngjqt.js";import"./search-L63DilNZ.js";import"./pieces-BbqvpJkg.js";import"./index-BmzcEUQb.js";import"./index-DdiYEUla.js";import"./sheet-BITWPPC2.js";function $t(e){const c=U();return`<article class="factory-story">
+import{l as U,i as K,r as _}from"./rentgen-Ck7WIGaY.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./index-DquszPCt.js";import"./search-Co_T2izX.js";import"./pieces-BbqvpJkg.js";import"./index-BmzcEUQb.js";import"./index-DdiYEUla.js";import"./sheet-BITWPPC2.js";function $t(e){const c=U();return`<article class="factory-story">
     <h1>KAZKIOTI</h1>
     <p>${e("Завод построили в 2016 году на юге Казахстана. Здесь производят сельскохозяйственную технику.","KAZKIOTI зауыты 2016 жылы Қазақстанның оңтүстігінде салынған. Мұнда ауыл шаруашылығы техникасын өндіреді.")}</p>
     <div class="factory-stats">
