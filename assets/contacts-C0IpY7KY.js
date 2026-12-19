@@ -1,4 +1,4 @@
-import{d as g,b,p as w}from"./ornek-DT8OBU73.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./index-CtCngjqt.js";import"./index-DdiYEUla.js";import"./index-BmzcEUQb.js";import"./search-L63DilNZ.js";import"./menu-LAWyU0zb.js";import"./image-BdtiDEIH.js";import"./list-DlQf1iDc.js";import"./info-Qs3Jyp1m.js";import"./sheet-BITWPPC2.js";function u(t){return`<div class="oc-links">
+import{d as g,b,p as w}from"./ornek-BpaOGtC7.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./index-rM_gDIHT.js";import"./index-DdiYEUla.js";import"./index-BmzcEUQb.js";import"./search-KbSdyWGk.js";import"./menu-LAWyU0zb.js";import"./image-BdtiDEIH.js";import"./list-DlQf1iDc.js";import"./info-Qs3Jyp1m.js";import"./sheet-BITWPPC2.js";function u(t){return`<div class="oc-links">
     <a href="tel:+77478764444">${t("phone",20)} +7 747 876 44 44</a>
     <a href="https://wa.me/77478764444">${t("message-circle",21)} WhatsApp</a>
   </div>`}function f({t,icon:o}){return`
