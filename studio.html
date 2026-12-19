@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Шоурум · концепция сайта KAZKIOTI">
+    <meta property="og:description" content="Тёмная студия, где свет включается прибор за прибором.">
+    <meta property="og:url" content="https://daulet-rama.github.io/kazkioti-concepts/studio.html">
+    <meta property="og:image" content="https://daulet-rama.github.io/kazkioti-concepts/preview/studio.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:,">
+    <meta name="theme-color" content="#0b1017">
+    <title>Шоурум · KAZKIOTI</title>
+    <script>
+      const params = new URLSearchParams(location.search)
+      const view = params.get('view')
+      if (view === 'home' || !view && !params.has('part') && !params.has('q')) {
+        const screen = matchMedia('(max-aspect-ratio: 10/11)').matches ? 'phone' : 'desktop'
+        const prefix = './visuals/studio-' + screen
+        const first = !sessionStorage.getItem('studio-lights') && !matchMedia('(prefers-reduced-motion: reduce)').matches
+        const preload = (src, priority = 'auto', mask = false) => {
+          const photo = document.createElement('link')
+          photo.rel = 'preload'
+          photo.as = 'image'
+          photo.fetchPriority = priority
+          if (mask) photo.crossOrigin = 'anonymous'
+          photo.href = src
+          document.head.append(photo)
+        }
+        if (first) preload(prefix + '-0.webp', 'high')
+        if (first || screen === 'desktop') preload(prefix + '-mask.webp', 'high', true)
+        preload(prefix + '.webp', first ? 'auto' : 'high')
+        preload('./kazkioti.png')
+      }
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/roboto-flex-latin-standard-normal-CO1bOpti.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/roboto-flex-cyrillic-standard-normal-DdAftMmf.woff2">
+    <script type="module" crossorigin src="./assets/studio-DoqbdVqm.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-CtCngjqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-BmzcEUQb.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-DdiYEUla.js">
+    <link rel="modulepreload" crossorigin href="./assets/models-Bw3qlOEU.js">
+    <link rel="modulepreload" crossorigin href="./assets/image-BdtiDEIH.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-LAWyU0zb.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrow-down-D5bx41Zj.js">
+    <link rel="modulepreload" crossorigin href="./assets/list-DlQf1iDc.js">
+    <link rel="modulepreload" crossorigin href="./assets/tractor-sQXbaoeN.js">
+    <link rel="stylesheet" crossorigin href="./assets/studio-BoV-pP7P.css">
+  </head>
+  <body>
+    <header id="header"></header>
+    <main id="app"></main>
+    <dialog id="modal"></dialog>
+    <div id="status"></div>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Рентген · концепция сайта KAZKIOTI">
+    <meta property="og:description" content="Линза открывает мотор, коробку и кабину внутри машины.">
+    <meta property="og:url" content="https://daulet-rama.github.io/kazkioti-concepts/rentgen.html">
+    <meta property="og:image" content="https://daulet-rama.github.io/kazkioti-concepts/preview/rentgen.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#e6e9ec">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230187BF'/%3E%3Cpath d='M10 5 7 27M24 5 11 16l10 11' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+    <script>
+      // Keep recovery available even when the script or stylesheet itself is missing.
+      const language = () => new URLSearchParams(location.search).get('lang') === 'kk'
+      if (language()) document.documentElement.lang = 'kk'
+      const preloadKey = 'rentgen-preload-retry'
+      const delays = [2000, 5000, 15000, 30000]
+      let failed = false, step = 0, timer, probe
+      function scheduleRetry() {
+        if (!failed || timer || probe) return
+        timer = setTimeout(() => {
+          step = Math.min(step + 1, delays.length - 1)
+          resume()
+        }, delays[step])
+      }
+      function connectionError() {
+        failed = true
+        const box = document.getElementById('connection')
+        if (!box) return
+        const kk = language()
+        box.querySelector('strong').textContent = kk ? 'Байланыс жоқ' : 'Нет связи'
+        const button = box.querySelector('button')
+        button.textContent = kk ? 'Қайталау' : 'Повторить'
+        button.onclick = () => resume(true)
+        const dialog = document.querySelector('dialog[open].model-comparison')
+        if (dialog) dialog.prepend(box)
+        box.hidden = false
+        scheduleRetry()
+      }
+      async function resume(manual = false) {
+        if (!failed) return
+        clearTimeout(timer)
+        timer = null
+        probe?.abort()
+        const check = new AbortController()
+        probe = check
+        const timeout = setTimeout(() => check.abort(), 8000)
+        const href = location.href
+        try {
+          // A live network interface does not mean the requested page is reachable.
+          const response = await fetch(href, { cache: 'no-store', signal: check.signal })
+          if (!response.ok) return
+          await response.text()
+          if (check.signal.aborted || href !== location.href) return
+          // An unavailable chunk can persist even when the HTML is reachable.
+          try {
+            if (!manual && sessionStorage.getItem(preloadKey) === href) return
+            sessionStorage.setItem(preloadKey, href)
+          } catch {
+            if (!manual) return
+          }
+          failed = false
+          location.reload()
+        } catch {
+          // Keep the current page, query and factory phone visible.
+        } finally {
+          clearTimeout(timeout)
+          if (probe === check) {
+            probe = null
+            scheduleRetry()
+          }
+        }
+      }
+      window.rentgenNetwork = { fail: connectionError }
+      window.addEventListener('online', () => resume())
+      window.addEventListener('offline', connectionError)
+      document.addEventListener('DOMContentLoaded', () => { if (failed || !navigator.onLine) connectionError() })
+      window.addEventListener('error', event => {
+        const el = event.target
+        // Preserve the result row's layout without a broken thumbnail.
+        if (el instanceof HTMLImageElement && el.closest('.mini')) el.hidden = true
+        if (el instanceof HTMLScriptElement || el.rel === 'stylesheet' ||
+          (el instanceof HTMLImageElement && el.isConnected && !el.closest('#media'))) connectionError()
+      }, true)
+      window.addEventListener('vite:preloadError', event => {
+        event.preventDefault()
+        connectionError()
+      })
+      window.addEventListener('load', () => setTimeout(() => {
+        try { if (!failed) sessionStorage.removeItem(preloadKey) } catch {}
+      }, 10000))
+    </script>
+    <style>
+      #connection {position:fixed;z-index:100;top:92px;left:50%;transform:translateX(-50%);background:#fff;color:#17212a;
+        padding:10px 18px;box-shadow:0 5px 30px #10243336;width:max-content;max-width:95vw;font:500 16px/1.4 "Onest Variable",Arial,sans-serif}
+      @media(max-width:900px),(max-height:660px) {#connection {top:calc(64px + env(safe-area-inset-top,0px))}}
+      #connection:not([hidden]) {display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;justify-content:center}
+      #connection button,#connection a {font:inherit;display:flex;align-items:center;color:#005982;min-height:44px}
+    </style>
+    <link rel="preload" href="./variants/rentgen/desktop.webp" media="(min-width:901px)" as="image">
+    <link rel="preload" href="./variants/rentgen/phone.webp" media="(max-width:900px)" as="image">
+    <title>Рентген · KAZKIOTI</title>
+    <script type="module" crossorigin src="./assets/rentgen-BcdcChxj.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-CtCngjqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/search-L63DilNZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/pieces-BbqvpJkg.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-BmzcEUQb.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-DdiYEUla.js">
+    <link rel="modulepreload" crossorigin href="./assets/sheet-BITWPPC2.js">
+    <link rel="stylesheet" crossorigin href="./assets/rentgen-Bnzs4znC.css">
+  </head>
+  <body>
+    <div id="connection" role="alert" hidden><strong></strong><button type="button"></button><a href="tel:+77478764444">+7 747 876 44 44</a></div>
+    <main id="app">
+      <div id="ground" aria-hidden="true"></div>
+      <div id="media"></div>
+      <div id="stage"></div>
+      <div id="overlay"></div>
+      <button id="brand" data-act="home"><img src="./kazkioti.png" alt="KAZKIOTI"></button>
+      <div id="preferences"></div>
+      <aside id="panel">
+        <div data-handle></div>
+        <div id="bar"></div>
+        <div class="panel-body" id="content"></div>
+        <div id="actions"></div>
+      </aside>
+      <div id="systems"></div>
+      <div id="dock"></div>
+      <form id="search" role="search">
+        <label for="query"></label>
+        <input type="hidden" name="lang" value="ru">
+        <input type="hidden" name="view" value="results">
+        <input type="search" name="q" id="query" data-t="search" autocomplete="off" spellcheck="false" placeholder="Что показать?" maxlength="160" enterkeyhint="search">
+        <div id="end"></div>
+        <div id="suggest" hidden></div>
+      </form>
+      <div id="menu" hidden></div>
+      <div id="status"></div>
+      <dialog id="modal" aria-labelledby="photo-title"></dialog>
+    </main>
+    <script>
+      if (document.documentElement.lang === 'kk') {
+        document.querySelector('input[name=lang]').value = 'kk'
+        document.getElementById('query').placeholder = 'Нені көрсетейік?'
+      }
+    </script>
+  </body>
+</html>

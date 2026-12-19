@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Один день в степи · концепция сайта KAZKIOTI">
+    <meta property="og:description" content="День от рассвета до ночи идёт за прокруткой, в поле качаются колосья.">
+    <meta property="og:url" content="https://daulet-rama.github.io/kazkioti-concepts/step.html">
+    <meta property="og:image" content="https://daulet-rama.github.io/kazkioti-concepts/preview/step.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="./assets/onest-cyrillic-wght-normal-DayYxulF.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fira-sans-condensed-cyrillic-600-normal-DJXvezZW.woff2" as="font" type="font/woff2" crossorigin>
+    <title>Один день в степи · KAZKIOTI</title>
+    <meta name="description" content="Тракторы KAZKIOTI в степи Казахстана. Осмотрите DF904E в 3D, сравните модели и найдите запчасти по схемам и артикулам.">
+    <script>
+      // Request the first still while the page and fonts are being parsed.
+      const query = new URLSearchParams(location.search)
+      const view = query.get('view')
+      const unit = query.get('unit')
+      let photo
+      if ((!view || view === 'home') && !query.has('q') && !query.has('part')) {
+        let hour = Number(query.get('hour'))
+        try {
+          if (!query.has('hour') && localStorage.getItem('step-visited')) hour = 1
+        } catch {}
+        const name = ['dawn','noon','work','sunset','night'][hour] || 'dawn'
+        const format = matchMedia('(max-aspect-ratio: 9/10)').matches ? 'phone' :
+          name === 'sunset' ? 'desktop-wide' : 'desktop'
+        photo = './visuals/step-' + name + '-' + format + '.webp'
+        document.documentElement.dataset.first = hour
+      } else if (view === 'tractor' && !unit && !query.has('angle')) {
+        photo = './stills/parts/overview.webp'
+      } else if (['tractor','locate','isolated'].includes(view) && !query.has('part') &&
+          !query.has('node') && unit && /^[a-z]+$/i.test(unit)) {
+        photo = './stills/units/' + unit + (view === 'locate' ? '-on' : '') + '.webp'
+      }
+      if (photo) {
+        const link = document.createElement('link')
+        link.rel = 'preload'
+        link.as = 'image'
+        link.fetchPriority = 'high'
+        link.href = photo
+        document.head.append(link)
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/step-F9TpHmhF.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-CtCngjqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-DdiYEUla.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-BmzcEUQb.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-LAWyU0zb.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrow-down-D5bx41Zj.js">
+    <link rel="modulepreload" crossorigin href="./assets/models-Bw3qlOEU.js">
+    <link rel="modulepreload" crossorigin href="./assets/pieces-BbqvpJkg.js">
+    <link rel="stylesheet" crossorigin href="./assets/step-BSlU9HG-.css">
+  </head>
+  <body><div id="app"></div></body>
+</html>

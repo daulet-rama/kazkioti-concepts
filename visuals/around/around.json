@@ -1,0 +1,122 @@
+{
+ "size": [
+  6144,
+  1792
+ ],
+ "small": [
+  4096,
+  1195
+ ],
+ "projection": "equirectangular",
+ "pixelsPerDegree": 17.0667,
+ "dir": -1,
+ "note": "Равнопромежуточная панорама: по ширине 360° без шва, по высоте от degTop до degBottom. Система просмотрщика: Y вверх, трактор смотрит в −X, камера в (sin az·cos el, sin el, cos az·cos el)·r глядит в начало координат. dir = −1: при росте азимута камеры az центр экрана уходит по панораме влево (u убывает). Из Blender: x = x, y = z, z = −y; центр панорамы (u = 0.5) смотрит в +y Blender, то есть в −z просмотрщика.",
+ "formula": {
+  "u": "u = frac(0.5 - az / (2*PI))   // az — азимут камеры просмотрщика в радианах, u — доля ширины панорамы в центре экрана",
+  "v": "v = (degTop + el_deg) / (degTop - degBottom)   // el_deg — наклон камеры над горизонтом в градусах (камера выше — смотрит вниз), v — доля высоты в центре экрана; горизонт при el = 0",
+  "ray": "для луча d в координатах просмотрщика: u = frac(0.5 - atan2(-d.x, -d.z) / (2*PI)), v = (degTop - degrees(asin(d.y / |d|))) / (degTop - degBottom); v < 0 залить top, v > 1 залить bottom",
+  "scale": "на экране высотой Hpx с вертикальным углом fov (градусы) панорама рисуется в масштабе Hpx / fov / pixelsPerDegree (при малых наклонах достаточно сдвига плоской картинки; точно — по формуле ray)"
+ },
+ "hours": {
+  "dawn": {
+   "file": "dawn.webp",
+   "small": "dawn-s.webp",
+   "sun": [
+    0.575,
+    0.4019
+   ],
+   "body": "sun",
+   "sunVisible": true,
+   "sunDir": [
+    0.4534,
+    0.0488,
+    -0.8899
+   ],
+   "horizon": 0.4286,
+   "top": "#5b93cc",
+   "bottom": "#323a58",
+   "degTop": 45,
+   "degBottom": -60
+  },
+  "noon": {
+   "file": "noon.webp",
+   "small": "noon-s.webp",
+   "sun": [
+    0.0611,
+    -0.1619
+   ],
+   "body": "sun",
+   "sunVisible": false,
+   "sunDir": [
+    -0.1759,
+    0.8829,
+    0.4353
+   ],
+   "horizon": 0.4286,
+   "top": "#a3b9cf",
+   "bottom": "#9a7f54",
+   "degTop": 45,
+   "degBottom": -60
+  },
+  "sunset": {
+   "file": "sunset.webp",
+   "small": "sunset-s.webp",
+   "sun": [
+    0.6236,
+    0.4095
+   ],
+   "body": "sun",
+   "sunVisible": true,
+   "sunDir": [
+    0.7005,
+    0.0349,
+    -0.7128
+   ],
+   "horizon": 0.4286,
+   "top": "#998f8f",
+   "bottom": "#684023",
+   "degTop": 45,
+   "degBottom": -60
+  },
+  "work": {
+   "file": "work.webp",
+   "small": "work-s.webp",
+   "sun": [
+    0.8444,
+    0.0857
+   ],
+   "body": "sun",
+   "sunVisible": true,
+   "sunDir": [
+    0.6707,
+    0.5878,
+    0.4524
+   ],
+   "horizon": 0.4286,
+   "top": "#7fa0c1",
+   "bottom": "#886d46",
+   "degTop": 45,
+   "degBottom": -60
+  },
+  "night": {
+   "file": "night.webp",
+   "small": "night-s.webp",
+   "sun": [
+    0.1839,
+    0.181
+   ],
+   "body": "moon",
+   "sunVisible": true,
+   "sunDir": [
+    -0.8225,
+    0.4384,
+    0.3624
+   ],
+   "horizon": 0.4286,
+   "top": "#05263a",
+   "bottom": "#15232b",
+   "degTop": 45,
+   "degBottom": -60
+  }
+ }
+}

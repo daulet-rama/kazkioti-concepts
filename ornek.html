@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Өрнек · концепция сайта KAZKIOTI">
+    <meta property="og:description" content="Трактор раскладывается в казахский узор из своих деталей.">
+    <meta property="og:url" content="https://daulet-rama.github.io/kazkioti-concepts/ornek.html">
+    <meta property="og:image" content="https://daulet-rama.github.io/kazkioti-concepts/preview/ornek.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#007db0">
+    <meta name="description" content="Өрнек — интерактивный каталог тракторов и запчастей KAZKIOTI. Схемы DF804E и DF904E, разборка трактора в 3D.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23007db0' d='M0 0h32v32H0z'/%3E%3Cpath fill='white' d='M10 4h6l-2 9 8-9h7L18 16l6 12h-7l-4-10-2 10H5z'/%3E%3C/svg%3E">
+    <title>Өрнек · KAZKIOTI</title>
+    <script>
+      // The entry stylesheet can fail before the module or even the body exists.
+      (() => {
+        const missing = new Set()
+        let pending = 0
+        const panel = document.createElement('div')
+        const kk = new URLSearchParams(location.search).get('lang') === 'kk'
+        panel.setAttribute('role','alert')
+        panel.style.cssText = 'position:fixed;inset:0;z-index:100;background:#007db0;color:white;font:600 20px Arial;display:grid;place-content:center;text-align:center;gap:20px'
+        panel.innerHTML = (kk ? 'Байланыс жоқ' : 'Нет связи') +
+          '<button style="background:white;color:#003450;padding:14px 30px;border:0;border-radius:32px;font:inherit;cursor:pointer">' +
+          (kk ? 'Қайталау' : 'Повторить') + '</button>'
+        function retry(){
+          for (const link of [...missing]) {
+            const copy = link.cloneNode()
+            missing.delete(link)
+            pending++
+            copy.onload = () => { if (!--pending && !missing.size) panel.remove() }
+            copy.onerror = () => { pending-- }
+            link.replaceWith(copy)
+          }
+        }
+        panel.querySelector('button').onclick = retry
+        window.addEventListener('online',retry)
+        window.addEventListener('error',event=>{
+          const link = event.target
+          if (link.rel !== 'stylesheet' || !link.hasAttribute('crossorigin')) return
+          missing.add(link)
+          document.documentElement.append(panel)
+        },true)
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/ornek-DT8OBU73.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-CtCngjqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-DdiYEUla.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-BmzcEUQb.js">
+    <link rel="modulepreload" crossorigin href="./assets/search-L63DilNZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-LAWyU0zb.js">
+    <link rel="modulepreload" crossorigin href="./assets/image-BdtiDEIH.js">
+    <link rel="modulepreload" crossorigin href="./assets/list-DlQf1iDc.js">
+    <link rel="modulepreload" crossorigin href="./assets/info-Qs3Jyp1m.js">
+    <link rel="modulepreload" crossorigin href="./assets/sheet-BITWPPC2.js">
+    <link rel="stylesheet" crossorigin href="./assets/ornek-CvIwoFhe.css">
+  </head>
+  <body>
+    <header id="header"></header>
+    <div id="floor" hidden>
+      <div id="deck" aria-hidden="true"></div>
+      <div id="markings"></div>
+      <div id="world"></div>
+      <div id="labels"></div>
+    </div>
+    <main id="page" tabindex="-1"></main>
+    <dialog id="popup"></dialog>
+    <div id="network" role="alert" hidden></div>
+    <div id="status" role="status"></div>
+  </body>
+</html>

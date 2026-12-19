@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Живой чертёж · концепция сайта KAZKIOTI">
+    <meta property="og:description" content="Трактор прочерчивается линиями и становится металлом. Напечатайте деталь, и он покажет, где она стоит.">
+    <meta property="og:url" content="https://daulet-rama.github.io/kazkioti-concepts/chertezh.html">
+    <meta property="og:image" content="https://daulet-rama.github.io/kazkioti-concepts/preview/chertezh.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:,">
+    <meta name="theme-color" content="#f5f8fa">
+    <title>Живой чертёж · KAZKIOTI</title>
+    <script>
+      // Shared with connection.js, including when the entry module itself is unavailable.
+      function watchConnection(box, resume) {
+        const key = 'chertezh-preload-retry'
+        const delays = [2000, 5000, 15000, 30000]
+        const button = box.querySelector('button')
+        let timer, attempt = 0, checking = false, stopped = false
+        function stop() {
+          stopped = true
+          clearTimeout(timer)
+          button.removeEventListener('click', check)
+          window.removeEventListener('online', check)
+        }
+        function schedule() {
+          timer = setTimeout(check, delays[Math.min(attempt++, delays.length - 1)])
+        }
+        async function check(event) {
+          if (checking || stopped || box.hidden || !box.isConnected) return
+          clearTimeout(timer)
+          checking = true
+          const href = location.href
+          try {
+            const response = await fetch(href, { cache:'no-store', signal:AbortSignal.timeout(8000) })
+            if (!response.ok) return
+            await response.text()
+            if (stopped || box.hidden || !box.isConnected || href !== location.href) return
+            if (resume) return resume()
+            // Only a successful probe spends the automatic reload for this address.
+            const last = JSON.parse(sessionStorage.getItem(key) || 'null')
+            if (!event && last?.href === href && Date.now() - last.time < 60000) return
+            sessionStorage.setItem(key, JSON.stringify({ href, time:Date.now() }))
+            stop()
+            location.reload()
+          } catch {
+            // Keep the current document, query and phone number on screen.
+          } finally {
+            checking = false
+            if (!stopped) schedule()
+          }
+        }
+        button.addEventListener('click', check)
+        window.addEventListener('online', check)
+        schedule()
+        return stop
+      }
+
+      // The entry module and its stylesheet can fail before the app starts.
+      function bootError(event) {
+        const target = event.target
+        if (target?.tagName !== 'SCRIPT' && !(target?.tagName === 'LINK' && target.rel === 'stylesheet')) return
+        window.removeEventListener('error', bootError, true)
+        const show = () => {
+          document.getElementById('app').hidden = true
+          const kk = new URLSearchParams(location.search).get('lang') === 'kk'
+          const box = document.createElement('aside')
+          box.setAttribute('role', 'alert')
+          box.style.cssText = 'position:fixed;inset:auto 8px 12px;z-index:1000;padding:18px;background:#0b2a3b;color:white;font:16px sans-serif;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px'
+          box.innerHTML = (kk ? 'Байланыс жоқ' : 'Нет связи') +
+            '<button style="border:1px solid white;background:none;color:white;font:inherit;padding:12px">' +
+            (kk ? 'Қайталау' : 'Повторить') +
+            '</button><a style="color:white" href="tel:+77478764444">+7 747 876 44 44</a>'
+          document.body.append(box)
+          watchConnection(box)
+        }
+        if (document.body) show()
+        else document.addEventListener('DOMContentLoaded', show, { once:true })
+      }
+      window.addEventListener('error', bootError, true)
+      document.addEventListener('DOMContentLoaded', () => window.removeEventListener('error', bootError, true))
+    </script>
+    <script type="module" crossorigin src="./assets/chertezh-z2zPY3NX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-CtCngjqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/models-Bw3qlOEU.js">
+    <link rel="modulepreload" crossorigin href="./assets/search-L63DilNZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-DdiYEUla.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-BmzcEUQb.js">
+    <link rel="modulepreload" crossorigin href="./assets/sheet-BITWPPC2.js">
+    <link rel="stylesheet" crossorigin href="./assets/chertezh-BwBlSRbI.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="mast"></header>
+      <main id="page" tabindex="-1"></main>
+    </div>
+    <dialog id="drawer"></dialog>
+    <div id="status" role="status"></div>
+  </body>
+</html>
